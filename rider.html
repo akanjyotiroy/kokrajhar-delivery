@@ -1,107 +1,97 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="as">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rider Dashboard - Kokrajhar Delivery</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background-color: #eef2f5; margin: 0; padding: 20px; }
-    .container { max-width: 650px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    h2 { color: #2c3e50; text-align: center; margin-top: 0; }
-    .btn-refresh { background-color: #34495e; color: #fff; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; margin-bottom: 15px; width: 100%; font-size: 1rem; }
-    .order-card { border: 1px solid #dcdde1; border-left: 5px solid #e67e22; padding: 15px; margin-bottom: 15px; border-radius: 4px; background: #fafafa; }
-    .order-card.delivered { border-left-color: #27ae60; background: #f0fff4; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; color: #fff; font-size: 0.85rem; font-weight: bold; }
-    .badge-pending { background-color: #e67e22; }
-    .badge-delivered { background-color: #27ae60; }
-    .otp-section { margin-top: 10px; display: flex; gap: 10px; }
-    .otp-input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
-    .btn-verify { background-color: #27ae60; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Dashboard - Kokrajhar Delivery</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #e2e8f0; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2d3748; }
+        .rider-profile { background: #edf2f7; padding: 15px; border-radius: 6px; margin-bottom: 20px; display: flex; gap: 10px; }
+        .rider-profile input { flex: 1; padding: 8px; border: 1px solid #cbd5e0; border-radius: 4px; }
+        .order-card { border: 1px solid #e2e8f0; border-left: 5px solid #3182ce; padding: 15px; margin-bottom: 15px; border-radius: 4px; background: #faf5ff; }
+        .order-card h3 { margin: 0 0 10px 0; color: #4a5568; }
+        .btn-accept { background-color: #38a169; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-accept:hover { background-color: #2f855a; }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; background: #feebc8; color: #7b341e; }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <h1>ৰাইডাৰ ডেশ্ববৰ্ড (Kokrajhar Rider)</h1>
+        
+        <div class="rider-profile">
+            <input type="text" id="riderName" placeholder="আপোনাৰ নাম (Rider Name)" value="ৰাহুল ব্ৰহ্ম">
+            <input type="text" id="riderPhone" placeholder="আপোনাৰ মোবাইল নং" value="9876543210">
+        </div>
 
-<div class="container">
-  <h2>ৰাইডাৰ ডেশ্ববৰ্ড (Rider Dashboard)</h2>
-  <button class="btn-refresh" onclick="loadOrders()">অৰ্ডাৰসমূহ ৰিফ্ৰেছ কৰক (Refresh)</button>
+        <h2>উপলব্ধ অৰ্ডাৰসমূহ (Available Orders)</h2>
+        <button onclick="fetchOrders()" style="margin-bottom: 15px; padding: 8px 12px; cursor: pointer;">নতুন অৰ্ডাৰ ৰিফ্ৰেছ কৰক</button>
+        <div id="ordersList">অৰ্ডাৰ লোড হৈ আছে...</div>
+    </div>
 
-  <div id="ordersList">
-    <p style="text-align:center; color:#777;">অৰ্ডাৰ লোড হৈ আছে...</p>
-  </div>
-</div>
+    <script>
+        async function fetchOrders() {
+            const listDiv = document.getElementById('ordersList');
+            try {
+                const response = await fetch('/api/orders');
+                const orders = await response.json();
 
-<script>
-  const API_URL = 'http://localhost:5000/api/parcels';
+                if (orders.length === 0) {
+                    listDiv.innerHTML = '<p>কোনো অৰ্ডাৰ উপলব্ধ নাই।</p>';
+                    return;
+                }
 
-  async function loadOrders() {
-    const listDiv = document.getElementById('ordersList');
-    try {
-      const res = await fetch(`${API_URL}/available-orders`);
-      const resData = await res.json();
+                listDiv.innerHTML = '';
+                orders.forEach(order => {
+                    const card = document.createElement('div');
+                    card.className = 'order-card';
+                    card.innerHTML = `
+                        <h3>অৰ্ডাৰ নম্বৰ: ${order.id} <span class="status-badge">${order.status}</span></h3>
+                        <p><strong>প্ৰেৰক:</strong> ${order.senderName} (${order.pickupAddress})</p>
+                        <p><strong>প্ৰাপক:</strong> ${order.receiverName} (${order.dropAddress})</p>
+                        <p><strong>দূৰত্ব:</strong> ${order.distance} km | <strong>সময়:</strong> ${order.time}</p>
+                        ${order.status.includes('Pending') || order.status.includes('বিচাৰি') ? 
+                            `<button class="btn-accept" onclick="acceptOrder('${order.id}')">অৰ্ডাৰ গ্ৰহণ কৰক</button>` : 
+                            `<strong>গ্ৰহণকাৰী ৰাইডাৰ:</strong> ${order.riderName || 'N/A'}`
+                        }
+                    `;
+                    listDiv.appendChild(card);
+                });
+            } catch (err) {
+                listDiv.innerHTML = '<p style="color:red;">অৰ্ডাৰ লোড কৰাত সমস্যা হৈছে। ছাৰ্ভাৰ পৰীক্ষা কৰক।</p>';
+            }
+        }
 
-      if (resData.success && resData.data.length > 0) {
-        listDiv.innerHTML = '';
-        resData.data.forEach(order => {
-          const card = document.createElement('div');
-          card.className = `order-card ${order.status === 'DELIVERED' ? 'delivered' : ''}`;
-          card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>ট্ৰেকিং নম্বৰ: ${order.trackingId}</strong>
-              <span class="badge ${order.status === 'DELIVERED' ? 'badge-delivered' : 'badge-pending'}">${order.status}</span>
-            </div>
-            <p style="margin: 8px 0;"><b>পিক-আপ:</b> ${order.senderName} (${order.pickupAddress})</p>
-            <p style="margin: 8px 0;"><b>ড্ৰপ:</b> ${order.receiverName} (${order.dropAddress})</p>
-            <p style="margin: 8px 0;"><b>মাচুল:</b> ₹${order.totalFare} (${order.distanceKm} KM)</p>
-            
-            ${order.status !== 'DELIVERED' ? `
-              <div class="otp-section">
-                <input type="text" id="otp_${order.trackingId}" class="otp-input" placeholder="গ্ৰাহকৰ OTP দিয়ক">
-                <button class="btn-verify" onclick="completeDelivery('${order.trackingId}')">ডেলিভাৰী সম্পূৰ্ণ কৰক</button>
-              </div>
-            ` : '<p style="color:#27ae60; font-weight:bold; margin:5px 0 0;">ডেলিভাৰী সম্পন্ন হৈছে</p>'}
-          `;
-          listDiv.appendChild(card);
-        });
-      } else {
-        listDiv.innerHTML = '<p style="text-align:center; color:#777;">কোনো নতুন অৰ্ডাৰ উপলব্ধ নাই।</p>';
-      }
-    } catch (err) {
-      listDiv.innerHTML = '<p style="text-align:center; color:red;">ছাৰ্ভাৰৰ লগত সংযোগ স্থাপন হোৱা নাই।</p>';
-    }
-  }
+        async function acceptOrder(orderId) {
+            const riderName = document.getElementById('riderName').value.trim();
+            const riderPhone = document.getElementById('riderPhone').value.trim();
 
-  async function completeDelivery(trackingId) {
-    const otpInput = document.getElementById(`otp_${trackingId}`);
-    const enteredOtp = otpInput.value.trim();
+            if (!riderName || !riderPhone) {
+                return alert('অনুগ্ৰহ কৰি আপোনাৰ নাম আৰু ফোন নম্বৰ দিয়ক!');
+            }
 
-    if (!enteredOtp) {
-      alert('অনুগ্ৰহ কৰি OTP টাইপ কৰক!');
-      return;
-    }
+            try {
+                const response = await fetch('/api/accept-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderId, riderName, riderPhone })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    alert('অৰ্ডাৰ সফলতাৰে গ্ৰহণ কৰা হ’ল!');
+                    fetchOrders();
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) {
+                alert('অৰ্ডাৰ গ্ৰহণ কৰাত সমস্যা হৈছে।');
+            }
+        }
 
-    try {
-      const res = await fetch(`${API_URL}/complete-delivery`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ trackingId, enteredOtp })
-      });
-      const data = await res.json();
-
-      if (data.success) {
-        alert('অভিনন্দন! ডেলিভাৰী সফলতাৰে সম্পন্ন হ’ল।');
-        loadOrders();
-      } else {
-        alert(data.message || 'ভুল OTP!');
-      }
-    } catch (err) {
-      alert('সমস্যা হৈছে, পুনৰ চেষ্টা কৰক।');
-    }
-  }
-
-  // পেজটো খোল খোৱাৰ লগে লগে অৰ্ডাৰ লোড কৰক
-  loadOrders();
-</script>
-
+        setInterval(fetchOrders, 5000);
+        fetchOrders();
+    </script>
 </body>
 </html>
