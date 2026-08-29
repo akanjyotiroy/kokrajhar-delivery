@@ -1,148 +1,133 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="as">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kokrajhar Delivery Service</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background-color: #f4f7f6; margin: 0; padding: 20px; }
-    .container { max-width: 600px; margin: auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    h2 { color: #2c3e50; text-align: center; margin-top: 0; }
-    .card { border: 1px solid #e1e8ed; padding: 18px; border-radius: 6px; margin-bottom: 20px; background: #fafafa; }
-    h3 { margin-top: 0; color: #34495e; font-size: 1.1rem; border-bottom: 2px solid #3498db; padding-bottom: 6px; }
-    label { display: block; margin-top: 10px; font-weight: bold; font-size: 0.9rem; color: #555; }
-    input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
-    button { width: 100%; padding: 12px; margin-top: 15px; border: none; border-radius: 4px; background-color: #27ae60; color: white; font-size: 1rem; font-weight: bold; cursor: pointer; }
-    button:hover { background-color: #219150; }
-    .btn-track { background-color: #2980b9; }
-    .btn-track:hover { background-color: #1f6391; }
-    .result-box { margin-top: 15px; padding: 12px; border-radius: 4px; display: none; }
-    .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-    .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-    .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-weight: bold; color: #fff; background-color: #e67e22; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kokrajhar Delivery Service</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #1a365d; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, button { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background-color: #2b6cb0; color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { background-color: #2c5282; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 5px; display: none; }
+        .success { background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
+        .error { background-color: #fed7d7; color: #742a2a; border: 1px solid #feb2b2; }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <h1>কোকৰাঝাৰ ডেলিভাৰী সেৱা</h1>
+        
+        <h2>নতুন পাৰ্চেল বুক কৰক</h2>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label>প্ৰেৰকৰ নাম (Sender Name):</label>
+                <input type="text" id="senderName" required placeholder="আপোনাৰ নাম">
+            </div>
+            <div class="form-group">
+                <label>পিক-আপ ঠিকনা (Pickup Address):</label>
+                <input type="text" id="pickupAddress" required placeholder="য'ৰ পৰা বস্তু তুলিব লাগিব">
+            </div>
+            <div class="form-group">
+                <label>প্ৰাপকৰ নাম (Receiver Name):</label>
+                <input type="text" id="receiverName" required placeholder="যাৰ ওচৰলৈ পঠিয়াব">
+            </div>
+            <div class="form-group">
+                <label>ড্ৰপ ঠিকনা (Drop Address):</label>
+                <input type="text" id="dropAddress" required placeholder="য'ত বস্তু ডেলিভাৰী হ'ব">
+            </div>
+            <div class="form-group">
+                <label>দূৰত্ব কিলোমিটাৰত (Distance in Km):</label>
+                <input type="number" id="distance" min="1" value="2" required>
+            </div>
+            <button type="submit" style="background-color: #28a745;">পাৰ্চেল বুক কৰক</button>
+        </form>
 
-<div class="container">
-  <h2>কোকৰাঝাৰ ডেলিভাৰী সেৱা</h2>
+        <div id="bookingResult" class="result"></div>
 
-  <!-- পাৰ্চেল বুকিং ফৰ্ম -->
-  <div class="card">
-    <h3>নতুন পাৰ্চেল বুক কৰক</h3>
-    <form id="bookingForm">
-      <label>প্ৰেৰকৰ নাম (Sender Name):</label>
-      <input type="text" id="senderName" required placeholder="আপোনাৰ নাম">
+        <hr style="margin: 30px 0;">
 
-      <label>পিক-আপ ঠিকনা (Pickup Address):</label>
-      <input type="text" id="pickupAddress" required placeholder="য'ৰ পৰা বস্তু তুলিব লাগিব">
+        <h2>পাৰ্চেল ট্ৰেক কৰক (Track Parcel)</h2>
+        <div class="form-group">
+            <input type="text" id="trackOrderId" placeholder="ট্ৰেকিং নম্বৰ দিয়ক (e.g. ORD-1234)">
+            <button type="button" onclick="trackOrder()">অৰ্ডাৰ স্থিতি চাওক</button>
+        </div>
+        <div id="trackResult" class="result"></div>
+    </div>
 
-      <label>প্ৰাপকৰ নাম (Receiver Name):</label>
-      <input type="text" id="receiverName" required placeholder="যাৰ ওচৰলৈ পঠিয়াব">
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const resultDiv = document.getElementById('bookingResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerText = 'অপেক্ষা কৰক...';
 
-      <label>ড্ৰপ ঠিকনা (Drop Address):</label>
-      <input type="text" id="dropAddress" required placeholder="য'ত বস্তু ডেলিভাৰী হ'ব">
+            const payload = {
+                senderName: document.getElementById('senderName').value,
+                pickupAddress: document.getElementById('pickupAddress').value,
+                receiverName: document.getElementById('receiverName').value,
+                dropAddress: document.getElementById('dropAddress').value,
+                distance: document.getElementById('distance').value
+            };
 
-      <label>দূৰত্ব কিলোমিটাৰত (Distance in Km):</label>
-      <input type="number" id="distanceKm" required min="1" value="2" placeholder="উদাহৰণ: 3">
+            try {
+                const response = await fetch('/api/book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
 
-      <button type="submit">পাৰ্চেল বুক কৰক</button>
-    </form>
-    <div id="bookingResult" class="result-box"></div>
-  </div>
+                if (data.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `<strong>${data.message}</strong><br>আপোনাৰ অৰ্ডাৰ নম্বৰ: <b>${data.orderId}</b>`;
+                    document.getElementById('bookingForm').reset();
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerText = 'বুকিং ব্যৰ্থ হৈছে।';
+                }
+            } catch (err) {
+                resultDiv.className = 'result error';
+                resultDiv.innerText = 'বুকিং ব্যৰ্থ হৈছে, ছাৰ্ভাৰ চলি আছে নে পৰীক্ষা কৰক।';
+            }
+        });
 
-  <!-- পাৰ্চেল ট্ৰেকিং -->
-  <div class="card">
-    <h3>পাৰ্চেল ট্ৰেক কৰক (Track Parcel)</h3>
-    <input type="text" id="trackInput" placeholder="ট্ৰেকিং নম্বৰ দিয়ক (e.g. KKR123456)">
-    <button type="button" class="btn-track" onclick="trackParcel()">ট্ৰেক কৰক</button>
-    <div id="trackingResult" class="result-box"></div>
-  </div>
-</div>
+        async function trackOrder() {
+            const orderId = document.getElementById('trackOrderId').value.trim();
+            const resultDiv = document.getElementById('trackResult');
+            if (!orderId) return alert('অনুগ্ৰহ কৰি অৰ্ডাৰ নম্বৰ দিয়ক!');
 
-<script>
-  const API_URL = 'http://localhost:5000/api/parcels';
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerText = 'সন্ধান চলি আছে...';
 
-  // বুকিং কৰা লজিক
-  document.getElementById('bookingForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const resultDiv = document.getElementById('bookingResult');
-    resultDiv.style.display = 'none';
+            try {
+                const response = await fetch('/api/orders');
+                const orders = await response.json();
+                const order = orders.find(o => o.id === orderId);
 
-    const orderData = {
-      senderName: document.getElementById('senderName').value,
-      pickupAddress: document.getElementById('pickupAddress').value,
-      receiverName: document.getElementById('receiverName').value,
-      dropAddress: document.getElementById('dropAddress').value,
-      distanceKm: document.getElementById('distanceKm').value
-    };
-
-    try {
-      const response = await fetch(`${API_URL}/book`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderData)
-      });
-      const resData = await response.json();
-
-      if (resData.success) {
-        resultDiv.className = 'result-box success';
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `
-          <strong>সফলভাৱে বুক হ'ল!</strong><br>
-          ট্ৰেকিং নম্বৰ: <b>${resData.data.trackingId}</b><br>
-          ডেলিভাৰী মাচুল: <b>₹${resData.data.totalFare}</b><br>
-          ডেলিভাৰী OTP: <b>${resData.data.otp}</b>
-        `;
-        document.getElementById('bookingForm').reset();
-      } else {
-        throw new Error('Booking failed');
-      }
-    } catch (err) {
-      resultDiv.className = 'result-box error';
-      resultDiv.style.display = 'block';
-      resultDiv.innerHTML = 'বুকিং ব্যৰ্থ হৈছে, ছাৰ্ভাৰ চলি আছে নে পৰীক্ষা কৰক।';
-    }
-  });
-
-  // ট্ৰেকিং লজিক
-  async function trackParcel() {
-    const trackingId = document.getElementById('trackInput').value.trim();
-    const resultDiv = document.getElementById('trackingResult');
-    resultDiv.style.display = 'none';
-
-    if (!trackingId) {
-      alert('অনুগ্ৰহ কৰি ট্ৰেকিং নম্বৰ দিয়ক!');
-      return;
-    }
-
-    try {
-      const response = await fetch(`${API_URL}/track/${trackingId}`);
-      const resData = await response.json();
-
-      if (resData.success) {
-        const d = resData.data;
-        resultDiv.className = 'result-box success';
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `
-          স্থিতি: <span class="status-badge">${d.status}</span><br>
-          প্ৰেৰক: ${d.senderName} (${d.pickupAddress})<br>
-          প্ৰাপক: ${d.receiverName} (${d.dropAddress})<br>
-          মাচুল: ₹${d.totalFare}
-        `;
-      } else {
-        resultDiv.className = 'result-box error';
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = 'পাৰ্চেল পোৱা নগ’ল! সঠিক নম্বৰ দিয়ক।';
-      }
-    } catch (err) {
-      resultDiv.className = 'result-box error';
-      resultDiv.style.display = 'block';
-      resultDiv.innerHTML = 'ট্ৰেকিং কৰাত সমস্যা হৈছে।';
-    }
-  }
-</script>
-
+                if (order) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>অৰ্ডাৰ নম্বৰ:</strong> ${order.id}<br>
+                        <strong>প্ৰাপক:</strong> ${order.receiverName}<br>
+                        <strong>গন্তব্যস্থান:</strong> ${order.dropAddress}<br>
+                        <strong>স্থিতি:</strong> ${order.status}
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerText = 'এই নম্বৰৰ কোনো অৰ্ডাৰ পোৱা নগ’ল!';
+                }
+            } catch (err) {
+                resultDiv.className = 'result error';
+                resultDiv.innerText = 'ট্ৰেক কৰিব পৰা নগ’ল। ছাৰ্ভাৰত সমস্যা হৈছে।';
+            }
+        }
+    </script>
 </body>
 </html>
