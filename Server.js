@@ -1,154 +1,59 @@
-﻿const express = require('express');
+const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
+const path = require('path');
 
 const app = express();
-app.use(express.json());
+const PORT = process.env.PORT || 5000;
+
 app.use(cors());
+app.use(express.json());
 
-// ১. ডাটাবেছ সংযোগ
-const MONGO_URI = 'mongodb://127.0.0.1:27017/kokrajhar_delivery';
+// HTML পেজ আৰু ষ্টেটিক ফাইলসমূহ পোনপটীয়াকৈ লোড কৰিবলৈ
+app.use(express.static(__dirname));
 
-mongoose.connect(MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(() => {
-  console.log('MongoDB ডাটাবেছ সফলতাৰে সংযোগ হ’ল! (Database Connected)');
-}).catch(err => {
-  console.log('ডাটাবেছ সংযোগ হোৱা নাই, Local Memory-ত চলিব।');
-});
+let orders = [];
 
-// ২. ডাটাবেছ স্কিমা
-const OrderSchema = new mongoose.Schema({
-  trackingId: { type: String, required: true, unique: true },
-  senderName: String,
-  pickupAddress: String,
-  receiverName: String,
-  dropAddress: String,
-  distanceKm: Number,
-  totalFare: Number,
-  otp: String,
-  status: { type: String, default: 'CONFIRMED' },
-  createdAt: { type: Date, default: Date.now }
-});
-
-const Order = mongoose.model('Order', OrderSchema);
-
-// ফলবেক মেমৰী
-let fallbackOrders = [];
-
-// ৩. হোম ৰুট
+// গ্ৰাহকৰ বুকিং পেজ
 app.get('/', (req, res) => {
-  res.send('কোকৰাঝাৰ ডেলিভাৰী ছাৰ্ভাৰ আৰু ডাটাবেছ সক্ৰিয় হৈ আছে!');
+    res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// ৪. পাৰ্চেল বুকিং API
-app.post('/api/parcels/book', async (req, res) => {
-  try {
-    const { senderName, pickupAddress, receiverName, dropAddress, distanceKm } = req.body;
-    const dist = Number(distanceKm) || 2;
-    const totalFare = dist <= 2 ? 40 : 40 + ((dist - 2) * 10);
-    const trackingId = 'KKR' + Math.floor(100000 + Math.random() * 900000);
-    const otp = Math.floor(1000 + Math.random() * 9000).toString();
+// ৰাইডাৰ ডেশ্ববৰ্ড পেজ
+app.get('/rider', (req, res) => {
+    res.sendFile(path.join(__dirname, 'rider.html'));
+});
 
-    const orderData = {
-      trackingId,
-      senderName,
-      pickupAddress,
-      receiverName,
-      dropAddress,
-      distanceKm: dist,
-      totalFare,
-      otp,
-      status: 'CONFIRMED'
+// বুকিং এপিআই
+app.post('/api/book', (req, res) => {
+    const order = {
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        ...req.body,
+        status: 'বিচাৰি থকা হৈছে (Pending)',
+        time: new Date().toLocaleTimeString()
     };
-
-    if (mongoose.connection.readyState === 1) {
-      const newOrder = new Order(orderData);
-      await newOrder.save();
-    } else {
-      fallbackOrders.unshift(orderData);
-    }
-
-    res.status(201).json({
-      success: true,
-      message_as: "পাৰ্চেল সফলতাৰে বুক কৰা হ’ল!",
-      data: orderData
-    });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
+    orders.push(order);
+    res.json({ success: true, message: 'অৰ্ডাৰ সফলতাৰে গ্ৰহণ কৰা হ’ল!', orderId: order.id });
 });
 
-// ৫. পাৰ্চেল ট্ৰেকিং API
-app.get('/api/parcels/track/:trackingId', async (req, res) => {
-  try {
-    let parcel;
-    if (mongoose.connection.readyState === 1) {
-      parcel = await Order.findOne({ trackingId: req.params.trackingId });
-    } else {
-      parcel = fallbackOrders.find(o => o.trackingId === req.params.trackingId);
-    }
-
-    if (!parcel) {
-      return res.status(404).json({ success: false, message: "Invalid Tracking ID!" });
-    }
-    res.json({ success: true, data: parcel });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
+// অৰ্ডাৰ লিষ্ট এপিআই
+app.get('/api/orders', (req, res) => {
+    res.json(orders);
 });
 
-// ৬. ৰাইডাৰৰ বাবে অৰ্ডাৰ তালিকা API
-app.get('/api/parcels/available-orders', async (req, res) => {
-  try {
-    let pendingOrders;
-    if (mongoose.connection.readyState === 1) {
-      pendingOrders = await Order.find({ status: { $ne: 'DELIVERED' } }).sort({ createdAt: -1 });
+// অৰ্ডাৰ গ্ৰহণ এপিআই
+app.post('/api/accept-order', (req, res) => {
+    const { orderId, riderName, riderPhone } = req.body;
+    const order = orders.find(o => o.id === orderId);
+    if (order) {
+        order.status = `ডেলিভাৰী বয় (${riderName}) গ্ৰহণ কৰিলে`;
+        order.riderName = riderName;
+        order.riderPhone = riderPhone;
+        res.json({ success: true, message: 'অৰ্ডাৰ গ্ৰহণ কৰা হ’ল!' });
     } else {
-      pendingOrders = fallbackOrders.filter(o => o.status !== 'DELIVERED');
+        res.status(404).json({ success: false, message: 'অৰ্ডাৰ পোৱা নগ’ল!' });
     }
-    res.json({ success: true, data: pendingOrders });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
 });
 
-// ৭. OTP পৰীক্ষা কৰি ডেলিভাৰী সম্পন্ন কৰা API
-app.post('/api/parcels/complete-delivery', async (req, res) => {
-  try {
-    const { trackingId, enteredOtp } = req.body;
-    let parcel;
-
-    if (mongoose.connection.readyState === 1) {
-      parcel = await Order.findOne({ trackingId });
-    } else {
-      parcel = fallbackOrders.find(o => o.trackingId === trackingId);
-    }
-
-    if (!parcel) {
-      return res.status(404).json({ success: false, message: "Order not found" });
-    }
-
-    if (parcel.otp !== enteredOtp) {
-      return res.status(400).json({ success: false, message: "ভুল OTP!" });
-    }
-
-    if (mongoose.connection.readyState === 1) {
-      parcel.status = 'DELIVERED';
-      await parcel.save();
-    } else {
-      parcel.status = 'DELIVERED';
-    }
-
-    res.json({ success: true, message: "ডেলিভাৰী সফলতাৰে সম্পন্ন হ'ল!" });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-// ছাৰ্ভাৰ পোৰ্ট
-const PORT = 5000;
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
