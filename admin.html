@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এডমিন ডেশ্ববৰ্ড - সাপ্তাহিক পে-আউট হিচাপ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f7fafc; color: #2d3748; }
+        .container { max-width: 1100px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #1a365d; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; }
+        th, td { border: 1px solid #cbd5e0; padding: 10px; text-align: left; font-size: 14px; }
+        th { background-color: #2b6cb0; color: white; }
+        tr:nth-child(even) { background-color: #edf2f7; }
+        .highlight { font-weight: bold; color: #2b6cb0; }
+        .commission { font-weight: bold; color: #c53030; }
+        .payout { font-weight: bold; color: #276749; background: #c6f6d5; padding: 4px 8px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 এডমিন ডেশ্ববৰ্ড (Kokrajhar Delivery)</h1>
+        <p style="text-align: center; font-size: 15px; color: #4a5568;">
+            <b>কমিছন নীতি:</b> কোম্পানী মাচুল = ১৫% | ৰাইডাৰৰ প্ৰাপ্য ধন = ৮৫% (সাপ্তাহিক পে-আউট)
+        </p>
+
+        <h2>🛵 ৰাইডাৰসকলৰ সাপ্তাহিক পৰিশোধ তালিকা (Weekly Payout)</h2>
+        <button onclick="loadAdminData()" style="padding: 8px 15px; cursor: pointer; background: #2b6cb0; color: white; border: none; border-radius: 4px;">🔄 তথ্য ৰিফ্ৰেছ কৰক</button>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ৰাইডাৰৰ নাম</th>
+                    <th>ফোন নম্বৰ</th>
+                    <th>ঠিকনা</th>
+                    <th>বেংক একাউন্ট নং</th>
+                    <th>IFSC কোড</th>
+                    <th>সম্পূৰ্ণ কৰা অৰ্ডাৰ</th>
+                    <th>পৰিশোধ কৰিবলগীয়া ধন (85%)</th>
+                </tr>
+            </thead>
+            <tbody id="ridersTableBody">
+                <tr><td colspan="7">লোড হৈ আছে...</td></tr>
+            </tbody>
+        </table>
+
+        <h2>📦 সকলো অৰ্ডাৰ আৰু মাচুল বিভাজন (15% Admin / 85% Rider)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>অৰ্ডাৰ নং</th>
+                    <th>প্ৰেৰক</th>
+                    <th>প্ৰাপক</th>
+                    <th>মুঠ মাচুল</th>
+                    <th>এডমিন লাভ (15%)</th>
+                    <th>ৰাইডাৰ ভাগ (85%)</th>
+                    <th>ৰাইডাৰ</th>
+                    <th>পেমেন্ট Ref/UTR</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+                <tr><td colspan="8">লোড হৈ আছে...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadAdminData() {
+            try {
+                const rRes = await fetch('/api/riders');
+                const riders = await rRes.json();
+                const rBody = document.getElementById('ridersTableBody');
+                rBody.innerHTML = '';
+                
+                if (riders.length === 0) {
+                    rBody.innerHTML = '<tr><td colspan="7">কোনো ৰাইডাৰ পঞ্জীয়ন হোৱা নাই।</td></tr>';
+                } else {
+                    riders.forEach(r => {
+                        rBody.innerHTML += `
+                            <tr>
+                                <td><b>${r.name}</b></td>
+                                <td>${r.phone}</td>
+                                <td>${r.address}</td>
+                                <td><span class="highlight">${r.bankAccount}</span></td>
+                                <td>${r.ifsc}</td>
+                                <td>${r.completedOrders} টা</td>
+                                <td><span class="payout">₹${r.totalEarnings}</span></td>
+                            </tr>
+                        `;
+                    });
+                }
+
+                const oRes = await fetch('/api/orders');
+                const orders = await oRes.json();
+                const oBody = document.getElementById('ordersTableBody');
+                oBody.innerHTML = '';
+
+                if (orders.length === 0) {
+                    oBody.innerHTML = '<tr><td colspan="8">কোনো অৰ্ডাৰ পোৱা নগ’ল।</td></tr>';
+                } else {
+                    orders.forEach(o => {
+                        oBody.innerHTML += `
+                            <tr>
+                                <td><b>${o.id}</b></td>
+                                <td>${o.senderName} (${o.senderPhone || ''})</td>
+                                <td>${o.receiverName} (${o.receiverPhone || ''})</td>
+                                <td>₹${o.totalAmount}</td>
+                                <td><span class="commission">₹${o.adminCommission}</span></td>
+                                <td><span class="payout">₹${o.riderShare}</span></td>
+                                <td>${o.riderName ? o.riderName + ' (' + o.riderPhone + ')' : 'গ্ৰহণ হোৱা নাই'}</td>
+                                <td>${o.txnId || 'N/A'}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        loadAdminData();
+    </script>
+</body>
+</html>
