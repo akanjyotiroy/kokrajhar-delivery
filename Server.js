@@ -15,8 +15,11 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Rider Dashboard
+// Rider Dashboard (দুয়োটা লিংকৰে কাম কৰিব)
 app.get('/rider', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'rider.html'));
+});
+app.get('/rider.html', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'rider.html'));
 });
 
@@ -24,8 +27,11 @@ app.get('/rider', (req, res) => {
 app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
+app.get('/admin.html', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
 
-// অৰ্ডাৰ বুকিং (১৫% এডমিন আৰু ৮৫% ৰাইডাৰ ভাগ)
+// অৰ্ডাৰ বুকিং
 app.post('/api/book', (req, res) => {
     const { 
         senderName, 
@@ -40,8 +46,8 @@ app.post('/api/book', (req, res) => {
     } = req.body;
     
     const totalAmount = Number(paymentAmount) || 50;
-    const adminCommission = Math.round(totalAmount * 0.15); // ১৫% এডমিন মাচুল
-    const riderShare = totalAmount - adminCommission;       // ৮৫% ৰাইডাৰ ভাগ
+    const adminCommission = Math.round(totalAmount * 0.15);
+    const riderShare = totalAmount - adminCommission;
 
     const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
     const newOrder = {
@@ -69,12 +75,12 @@ app.post('/api/book', (req, res) => {
     res.json({ success: true, message: 'অৰ্ডাৰ সফলতাৰে গ্ৰহণ কৰা হ’ল!', orderId });
 });
 
-// অৰ্ডাৰৰ তালিকা
+// অৰ্ডাৰ তালিকা
 app.get('/api/orders', (req, res) => {
     res.json(orders);
 });
 
-// ৰাইডাৰ পঞ্জীয়ন (KYC)
+// ৰাইডাৰ পঞ্জীয়ন
 app.post('/api/register-rider', (req, res) => {
     const { name, phone, aadhaar, bankAccount, ifsc, address } = req.body;
     
@@ -104,7 +110,7 @@ app.post('/api/register-rider', (req, res) => {
     res.json({ success: true, message: 'ৰাইডাৰ পঞ্জীয়ন সফল হ’ল!', rider: newRider });
 });
 
-// ৰাইডাৰৰ তালিকা
+// ৰাইডাৰ তালিকা
 app.get('/api/riders', (req, res) => {
     res.json(riders);
 });
