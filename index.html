@@ -1,126 +1,131 @@
 <!DOCTYPE html>
-<html lang="as">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>কোকৰাঝাৰ ডেলিভাৰী সেৱা</title>
+    <title>Kokrajhar Delivery Service | কোকৰাঝাৰ ডেলিভাৰী সেৱা</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f7f6; color: #333; }
-        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h1, h2, h3 { text-align: center; color: #1a365d; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f4f7f6; color: #333; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1, h2, h3 { text-align: center; color: #1a365d; margin-top: 5px; }
+        .sub-title { text-align: center; color: #4a5568; font-size: 14px; margin-top: -10px; margin-bottom: 20px; }
         .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input, select, button { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-        button { background-color: #2b6cb0; color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        .en-text { color: #4a5568; font-size: 12px; font-weight: normal; }
+        input, select, button { width: 100%; padding: 12px; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        button { background-color: #2b6cb0; color: white; border: none; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
         button:hover { background-color: #2c5282; }
-        .result { margin-top: 20px; padding: 15px; border-radius: 5px; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 6px; }
         .success { background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
         .error { background-color: #fed7d7; color: #742a2a; border: 1px solid #feb2b2; }
         .payment-modal { background: #ebf8ff; border: 2px dashed #3182ce; padding: 20px; border-radius: 8px; margin-top: 15px; text-align: center; }
-        .btn-wa { background-color: #25d366; color: white; text-decoration: none; display: block; padding: 12px; border-radius: 5px; font-weight: bold; margin-top: 12px; text-align: center; }
-        .rate-box { background: #edf2f7; padding: 12px; border-radius: 6px; margin-bottom: 15px; font-size: 15px; }
-        .receipt-card { background: #f7fafc; border: 1px solid #cbd5e0; padding: 15px; border-radius: 6px; margin: 15px 0; text-align: left; }
+        .btn-wa { background-color: #25d366; color: white; text-decoration: none; display: block; padding: 12px; border-radius: 6px; font-weight: bold; margin-top: 12px; text-align: center; }
+        .btn-call { background-color: #3182ce; color: white; text-decoration: none; display: inline-block; padding: 8px 14px; border-radius: 5px; font-weight: bold; margin-top: 6px; }
+        .rate-box { background: #edf2f7; padding: 12px; border-radius: 6px; margin-bottom: 15px; font-size: 15px; text-align: center; border-left: 4px solid #3182ce; }
+        .receipt-card { background: #f7fafc; border: 1px solid #cbd5e0; padding: 15px; border-radius: 6px; margin: 15px 0; text-align: left; line-height: 1.6; }
+        .rider-assigned-box { background: #e6fffa; border: 1px solid #38b2ac; padding: 12px; border-radius: 6px; margin-top: 10px; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📦 কোকৰাঝাৰ ডেলিভাৰী সেৱা</h1>
+        <h1>📦 Kokrajhar Delivery Service</h1>
+        <div class="sub-title">কোকৰাঝাৰ পাৰ্চেল আৰু ডেলিভাৰী সেৱা</div>
 
-        <!-- পদক্ষেপ ১: বুকিং ফৰ্ম -->
+        <!-- STEP 1: BOOKING FORM -->
         <div id="stepBooking">
-            <h2>পাৰ্চেল বুকিং ফৰ্ম</h2>
+            <h2>Parcel Booking / পাৰ্চেল বুকিং</h2>
             <form id="bookingForm" onsubmit="event.preventDefault(); proceedToPayment();">
                 <div class="form-group">
-                    <label>প্ৰেৰকৰ নাম (Sender Name):</label>
-                    <input type="text" id="senderName" required placeholder="আপোনাৰ নাম">
+                    <label>প্ৰেৰকৰ নাম <span class="en-text">(Sender Full Name):</span></label>
+                    <input type="text" id="senderName" required placeholder="Enter sender name / আপোনাৰ নাম">
                 </div>
                 <div class="form-group">
-                    <label>প্ৰেৰকৰ মোবাইল নম্বৰ (Sender Phone):</label>
-                    <input type="tel" id="senderPhone" required placeholder="আপোনাৰ মোবাইল নং">
+                    <label>প্ৰেৰকৰ মোবাইল নম্বৰ <span class="en-text">(Sender Phone Number):</span></label>
+                    <input type="tel" id="senderPhone" required placeholder="Enter 10-digit phone number">
                 </div>
                 <div class="form-group">
-                    <label>পিক-আপ ঠিকনা (Pickup Address):</label>
+                    <label>পিক-আপ ঠিকনা <span class="en-text">(Pickup Address - Item Location):</span></label>
                     <input type="text" id="pickupAddress" required placeholder="য'ৰ পৰা সামগ্ৰী আনিব লাগিব">
                 </div>
                 <div class="form-group">
-                    <label>প্ৰাপকৰ নাম (Receiver Name):</label>
-                    <input type="text" id="receiverName" required placeholder="যাৰ ওচৰলৈ পঠিয়াব">
+                    <label>প্ৰাপকৰ নাম <span class="en-text">(Receiver Full Name):</span></label>
+                    <input type="text" id="receiverName" required placeholder="যাৰ ওচৰলৈ সামগ্ৰী পঠিয়াব">
                 </div>
                 <div class="form-group">
-                    <label>প্ৰাপকৰ মোবাইল নম্বৰ (Receiver Phone):</label>
-                    <input type="tel" id="receiverPhone" required placeholder="প্ৰাপকৰ মোবাইল নং">
+                    <label>প্ৰাপকৰ মোবাইল নম্বৰ <span class="en-text">(Receiver Phone Number):</span></label>
+                    <input type="tel" id="receiverPhone" required placeholder="প্ৰাপকৰ মোবাইল নম্বৰ">
                 </div>
                 <div class="form-group">
-                    <label>ড্ৰপ ঠিকনা (Drop Address):</label>
-                    <input type="text" id="dropAddress" required placeholder="য'ত সামগ্ৰী ডেলিভাৰী হ'ব">
+                    <label>ড্ৰপ ঠিকনা <span class="en-text">(Delivery / Drop Address):</span></label>
+                    <input type="text" id="dropAddress" required placeholder="য'ত সামগ্ৰী ডেলিভাৰী দিব লাগিব">
                 </div>
                 <div class="form-group">
-                    <label>দূৰত্ব বাছনি কৰক (Distance in KM):</label>
+                    <label>দূৰত্ব বাছনি কৰক <span class="en-text">(Select Distance in KM):</span></label>
                     <select id="distanceSelect" onchange="updateCharge()" required>
-                        <option value="1">১ কিমি (1 KM) - ₹50</option>
-                        <option value="2">২ কিমি (2 KM) - ₹55</option>
-                        <option value="3">৩ কিমি (3 KM) - ₹55</option>
-                        <option value="4">৪ কিমি (4 KM) - ₹56</option>
-                        <option value="5">৫ কিমি (5 KM) - ₹90</option>
-                        <option value="6">৬ কিমি (6 KM) - ₹90</option>
-                        <option value="7">৭ কিমি (7 KM) - ₹90</option>
-                        <option value="8">৮ কিমি (8 KM) - ₹100</option>
-                        <option value="9">৯ কিমি (9 KM) - ₹100</option>
-                        <option value="10">১০ কিমি (10 KM) - ₹100</option>
+                        <option value="1">1 KM (১ কিমি) - ₹50</option>
+                        <option value="2">2 KM (২ কিমি) - ₹55</option>
+                        <option value="3">3 KM (৩ কিমি) - ₹55</option>
+                        <option value="4">4 KM (৪ কিমি) - ₹56</option>
+                        <option value="5">5 KM (৫ কিমি) - ₹90</option>
+                        <option value="6">6 KM (৬ কিমি) - ₹90</option>
+                        <option value="7">7 KM (৭ কিমি) - ₹90</option>
+                        <option value="8">8 KM (৮ কিমি) - ₹100</option>
+                        <option value="9">9 KM (৯ কিমি) - ₹100</option>
+                        <option value="10">10 KM (১০ কিমি) - ₹100</option>
                     </select>
                 </div>
 
                 <div class="rate-box">
-                    <strong>মুঠ ডেলিভাৰী মাচুল: ₹<span id="chargeDisplay">50</span></strong>
+                    <strong>Total Delivery Charge / মুঠ মাচুল: ₹<span id="chargeDisplay">50</span></strong>
                 </div>
 
-                <button type="submit" style="background-color: #3182ce;">পেমেন্ট কৰক 💳</button>
+                <button type="submit" style="background-color: #3182ce;">Proceed to Payment / পেমেন্ট কৰক 💳</button>
             </form>
 
-            <hr style="margin: 30px 0;">
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;">
 
-            <h2>পাৰ্চেল ট্ৰেক কৰক (Track Parcel)</h2>
+            <h2>Track Parcel / পাৰ্চেল স্থিতি চাওক</h2>
             <div class="form-group">
-                <input type="text" id="trackOrderId" placeholder="ট্ৰেকিং নম্বৰ দিয়ক (e.g. ORD-1234)">
-                <button type="button" onclick="trackOrder()">অৰ্ডাৰ স্থিতি চাওক</button>
+                <input type="text" id="trackOrderId" placeholder="Enter Order ID (e.g. ORD-1234)">
+                <button type="button" onclick="trackOrder()">Track Order / অৰ্ডাৰ ট্ৰেক কৰক 🔍</button>
             </div>
             <div id="trackResult" class="result" style="display:none;"></div>
         </div>
 
-        <!-- পদক্ষেপ ২: অনলাইন পেমেন্ট স্ক্ৰীন -->
+        <!-- STEP 2: ONLINE PAYMENT -->
         <div id="stepPayment" class="payment-modal" style="display:none;">
-            <h2>অনলাইন পেমেন্ট (Step 2)</h2>
-            <p>ডেলিভাৰী নিশ্চিত কৰিবলৈ <b>₹<span id="payAmount">50</span></b> পৰিশোধ কৰক</p>
+            <h2>Online Payment (Step 2)</h2>
+            <p>Pay <b>₹<span id="payAmount">50</span></b> to confirm your delivery booking</p>
             
             <div id="qrContainer"></div>
 
             <div style="margin: 15px 0;">
-                <a id="upiPayBtn" href="#" style="background:#0070ba; color:white; padding:10px 18px; text-decoration:none; border-radius:5px; font-weight:bold; display:inline-block;">মোবাইলৰ পৰা পেমেন্ট কৰক (GPay/PhonePe/Paytm)</a>
+                <a id="upiPayBtn" href="#" style="background:#0070ba; color:white; padding:12px 18px; text-decoration:none; border-radius:6px; font-weight:bold; display:inline-block;">Pay via UPI (GPay / PhonePe / Paytm)</a>
             </div>
 
             <div class="form-group" style="text-align: left;">
-                <label>পেমেন্ট UTR / Ref No (বা প্ৰেৰকৰ UPI নাম):</label>
-                <input type="text" id="txnId" placeholder="পেমেন্টৰ UTR নং দিয়ক" required>
+                <label>পেমেন্ট UTR / Ref No <span class="en-text">(Transaction Reference ID):</span></label>
+                <input type="text" id="txnId" placeholder="Enter 12-digit UTR No or Sender Name" required>
             </div>
 
-            <button type="button" onclick="confirmAndBook()" style="background-color: #28a745;">পেমেন্ট সম্পূৰ্ণ হ'ল - অৰ্ডাৰ নিশ্চিত কৰক ✅</button>
-            <button type="button" onclick="backToBooking()" style="background-color: #718096; margin-top: 8px;">পিছলৈ যাওক (Back)</button>
+            <button type="button" onclick="confirmAndBook()" style="background-color: #28a745;">Confirm Order / অৰ্ডাৰ নিশ্চিত কৰক ✅</button>
+            <button type="button" onclick="backToBooking()" style="background-color: #718096; margin-top: 8px;">Back / পিছলৈ যাওক</button>
         </div>
 
-        <!-- পদক্ষেপ ৩: পেমেন্টৰ পাছৰ কনফাৰ্মেশ্যন পেজ (Next Page) -->
+        <!-- STEP 3: ORDER CONFIRMATION / NEXT PAGE -->
         <div id="stepSuccess" style="display:none; text-align: center;">
-            <h2 style="color: #22543d;">🎉 অৰ্ডাৰ সফলতাৰে বুক হ'ল!</h2>
-            <p style="color: #4a5568;">আপোনাৰ পেমেন্ট নিশ্চিত কৰা হৈছে আৰু ৰাইডাৰলৈ তথ্য প্ৰেৰণ কৰা হৈছে।</p>
+            <h2 style="color: #22543d;">🎉 Order Placed Successfully!</h2>
+            <p style="color: #4a5568;">আপোনাৰ অৰ্ডাৰ আৰু পেমেন্ট নিশ্চিত কৰা হৈছে।</p>
 
             <div class="receipt-card" id="receiptDetails"></div>
 
-            <a id="waAlertBtn" href="#" target="_blank" class="btn-wa">এডমিনক WhatsApp মেছেজ পঠিয়াওক 📲</a>
-            <button type="button" onclick="bookNewOrder()" style="background-color: #3182ce; margin-top: 15px;">নতুন অৰ্ডাৰ বুক কৰক 📦</button>
+            <a id="waAlertBtn" href="#" target="_blank" class="btn-wa">Send WhatsApp Alert / এডমিনক মেছেজ পঠিয়াওক 📲</a>
+            <button type="button" onclick="bookNewOrder()" style="background-color: #3182ce; margin-top: 15px;">Book Another Order / নতুন অৰ্ডাৰ বুক কৰক 📦</button>
         </div>
     </div>
 
     <script>
-        const ADMIN_PHONE = "918723991430"; // আপোনাৰ 10-ডিজিটৰ ফোন নম্বৰ 91 সহ
+        const ADMIN_PHONE = "918723991430"; // আপোনাৰ 10-ডিজিট মোবাইল নং (91 সহ)
         const UPI_ID = "8723991430@ybl"; // আপোনাৰ UPI ID
 
         const rateChart = { 1: 50, 2: 55, 3: 55, 4: 56, 5: 90, 6: 90, 7: 90, 8: 100, 9: 100, 10: 100 };
@@ -145,7 +150,6 @@
             document.getElementById('upiPayBtn').href = upiUrl;
             document.getElementById('payAmount').innerText = charge;
 
-            // বুকিং স্ক্ৰীন লুকুৱাই পেমেন্ট স্ক্ৰীন দেখুওৱা
             document.getElementById('stepBooking').style.display = 'none';
             document.getElementById('stepPayment').style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -159,7 +163,7 @@
         async function confirmAndBook() {
             const txnId = document.getElementById('txnId').value.trim();
             if (!txnId) {
-                alert('অনুগ্ৰহ কৰি পেমেন্ট কৰাৰ পিছত UTR নম্বৰ বা Transaction ID দিয়ক!');
+                alert('Please enter Transaction UTR / Ref Number!');
                 return;
             }
 
@@ -195,39 +199,37 @@
                 if (data.success) {
                     const orderId = data.orderId;
                     
-                    const msg = `*নতুন পেইড ডেলিভাৰী অৰ্ডাৰ*\n\n` +
-                                `📦 *অৰ্ডাৰ নম্বৰ:* ${orderId}\n` +
-                                `💰 *পেমেন্ট:* ₹${charge} (পৰিশোধিত - UTR: ${txnId})\n` +
-                                `👤 *প্ৰেৰক:* ${senderName} (${senderPhone})\n` +
-                                `📍 *পিক-আপ:* ${pickup}\n` +
-                                `🎯 *প্ৰাপক:* ${receiverName} (${receiverPhone})\n` +
-                                `🏠 *ড্ৰপ:* ${drop}\n` +
-                                `📏 *দূৰত্ব:* ${distance} KM\n` +
-                                `🛵 *ৰাইডাৰ ডেশ্ববৰ্ড:* https://kokrajhar-delivery.onrender.com/rider`;
+                    const msg = `*New Paid Order | নতুন ডেলিভাৰী অৰ্ডাৰ*\n\n` +
+                                `📦 *Order ID:* ${orderId}\n` +
+                                `💰 *Amount Paid:* ₹${charge} (UTR: ${txnId})\n` +
+                                `👤 *Sender / প্ৰেৰক:* ${senderName} (${senderPhone})\n` +
+                                `📍 *Pickup:* ${pickup}\n` +
+                                `🎯 *Receiver / প্ৰাপক:* ${receiverName} (${receiverPhone})\n` +
+                                `🏠 *Drop:* ${drop}\n` +
+                                `📏 *Distance:* ${distance} KM\n` +
+                                `🛵 *Rider Portal:* https://kokrajhar-delivery.onrender.com/rider`;
 
                     document.getElementById('waAlertBtn').href = `https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`;
 
-                    // ৰচিদ পেজত তথ্যসমূহ সজাই দেখুওৱা
                     document.getElementById('receiptDetails').innerHTML = `
-                        <p><strong>অৰ্ডাৰ নম্বৰ:</strong> <span style="color:#2b6cb0; font-size:18px;">${orderId}</span></p>
-                        <p><strong>পৰিশোধিত মাচুল:</strong> ₹${charge} (UTR: ${txnId})</p>
-                        <p><strong>প্ৰেৰক:</strong> ${senderName} (${senderPhone})</p>
-                        <p><strong>পিক-আপ:</strong> ${pickup}</p>
-                        <p><strong>প্ৰাপক:</strong> ${receiverName} (${receiverPhone})</p>
-                        <p><strong>ড্ৰপ স্থান:</strong> ${drop}</p>
-                        <p><strong>দূৰত্ব:</strong> ${distance} KM</p>
-                        <p><strong>স্থিতি:</strong> <b style="color: green;">ৰাইডাৰ বিচৰা হৈছে (Pending Rider)</b></p>
+                        <p><strong>Order ID / অৰ্ডাৰ নম্বৰ:</strong> <span style="color:#2b6cb0; font-size:18px; font-weight:bold;">${orderId}</span></p>
+                        <p><strong>Paid Amount / পৰিশোধিত মাচুল:</strong> ₹${charge} (Ref: ${txnId})</p>
+                        <p><strong>Sender / প্ৰেৰক:</strong> ${senderName} (${senderPhone})</p>
+                        <p><strong>Pickup Address / পিক-আপ:</strong> ${pickup}</p>
+                        <p><strong>Receiver / প্ৰাপক:</strong> ${receiverName} (${receiverPhone})</p>
+                        <p><strong>Drop Address / ড্ৰপ স্থান:</strong> ${drop}</p>
+                        <p><strong>Distance / দূৰত্ব:</strong> ${distance} KM</p>
+                        <p><strong>Status / স্থিতি:</strong> <span style="color:#d69e2e; font-weight:bold;">Finding Rider / ৰাইডাৰ বিচৰা হৈছে</span></p>
                     `;
 
-                    // পেমেন্ট পেজ বন্ধ কৰি পৰৱৰ্তী ৰচিদ পেজ দেখুওৱা
                     document.getElementById('stepPayment').style.display = 'none';
                     document.getElementById('stepSuccess').style.display = 'block';
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
-                    alert('বুকিং ব্যৰ্থ হৈছে।');
+                    alert('Booking failed. Please try again.');
                 }
             } catch (err) {
-                alert('ছাৰ্ভাৰ সংযোগত সমস্যা হৈছে।');
+                alert('Connection error to server.');
             }
         }
 
@@ -242,11 +244,11 @@
         async function trackOrder() {
             const orderId = document.getElementById('trackOrderId').value.trim();
             const resultDiv = document.getElementById('trackResult');
-            if (!orderId) return alert('অনুগ্ৰহ কৰি অৰ্ডাৰ নম্বৰ দিয়ক!');
+            if (!orderId) return alert('Please enter Order ID / অনুগ্ৰহ কৰি অৰ্ডাৰ নম্বৰ দিয়ক!');
 
             resultDiv.style.display = 'block';
             resultDiv.className = 'result';
-            resultDiv.innerText = 'সন্ধান চলি আছে...';
+            resultDiv.innerText = 'Searching order details / সন্ধান চলি আছে...';
 
             try {
                 const response = await fetch('/api/orders');
@@ -255,21 +257,38 @@
 
                 if (order) {
                     resultDiv.className = 'result success';
+                    
+                    let riderDetailsHtml = '';
+                    if (order.riderName && order.riderPhone) {
+                        riderDetailsHtml = `
+                            <div class="rider-assigned-box">
+                                <p style="margin: 0 0 5px 0;"><strong>🛵 Assigned Delivery Boy / ডেলিভাৰী বয়:</strong></p>
+                                <p style="margin: 0;"><b>নাম (Name):</b> ${order.riderName}</p>
+                                <p style="margin: 4px 0;"><b>ফোন নম্বৰ (Phone):</b> ${order.riderPhone}</p>
+                                <a href="tel:${order.riderPhone}" class="btn-call">📞 Call Delivery Boy (ফোন কৰক)</a>
+                            </div>
+                        `;
+                    } else {
+                        riderDetailsHtml = `<p style="color:#c05621; margin-top:8px;"><strong>Delivery Boy / ৰাইডাৰ:</strong> Assigning soon / সোনকালে ৰাইডাৰ আৱণ্টন কৰা হ'ব</p>`;
+                    }
+
                     resultDiv.innerHTML = `
-                        <strong>অৰ্ডাৰ নম্বৰ:</strong> ${order.id}<br>
-                        <strong>প্ৰাপক:</strong> ${order.receiverName} (${order.receiverPhone})<br>
-                        <strong>গন্তব্যস্থান:</strong> ${order.dropAddress}<br>
-                        <strong>দূৰত্ব:</strong> ${order.distance}<br>
-                        <strong>পেমেন্ট:</strong> ₹${order.totalAmount} (${order.paymentStatus})<br>
-                        <strong>স্থিতি:</strong> ${order.status}
+                        <p><strong>Order ID:</strong> ${order.id}</p>
+                        <p><strong>Receiver / প্ৰাপক:</strong> ${order.receiverName} (${order.receiverPhone})</p>
+                        <p><strong>Pickup / পিক-আপ:</strong> ${order.pickupAddress}</p>
+                        <p><strong>Drop / গন্তব্যস্থান:</strong> ${order.dropAddress}</p>
+                        <p><strong>Distance / দূৰত্ব:</strong> ${order.distance}</p>
+                        <p><strong>Payment Status:</strong> Paid (₹${order.totalAmount})</p>
+                        <p><strong>Status / স্থিতি:</strong> <b>${order.status}</b></p>
+                        ${riderDetailsHtml}
                     `;
                 } else {
                     resultDiv.className = 'result error';
-                    resultDiv.innerText = 'এই নম্বৰৰ কোনো অৰ্ডাৰ পোৱা নগ’ল!';
+                    resultDiv.innerText = 'Order ID not found / এই নম্বৰৰ কোনো অৰ্ডাৰ পোৱা নগ’ল!';
                 }
             } catch (err) {
                 resultDiv.className = 'result error';
-                resultDiv.innerText = 'ছাৰ্ভাৰত সমস্যা হৈছে।';
+                resultDiv.innerText = 'Unable to track order. Server error.';
             }
         }
 
