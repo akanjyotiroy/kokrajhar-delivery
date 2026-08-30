@@ -5,30 +5,30 @@ const PORT = process.env.PORT || 5000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 
 let orders = [];
 let riders = [];
 
 // Customer Booking Page
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// Rider Dashboard (দুয়োটা লিংকৰে কাম কৰিব)
+// Rider Dashboard
 app.get('/rider', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'rider.html'));
+    res.sendFile(path.join(__dirname, 'rider.html'));
 });
 app.get('/rider.html', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'rider.html'));
+    res.sendFile(path.join(__dirname, 'rider.html'));
 });
 
 // Admin Dashboard
 app.get('/admin', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+    res.sendFile(path.join(__dirname, 'admin.html'));
 });
 app.get('/admin.html', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+    res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
 // অৰ্ডাৰ বুকিং
