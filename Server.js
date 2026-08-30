@@ -1,57 +1,140 @@
 const express = require('express');
-const cors = require('cors');
 const path = require('path');
-
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
 app.use(express.json());
-
-// HTML পেজ আৰু ষ্টেটিক ফাইলসমূহ পোনপটীয়াকৈ লোড কৰিবলৈ
-app.use(express.static(__dirname));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
 
 let orders = [];
+let riders = [];
 
-// গ্ৰাহকৰ বুকিং পেজ
+// Customer Booking Page
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// ৰাইডাৰ ডেশ্ববৰ্ড পেজ
+// Rider Dashboard
 app.get('/rider', (req, res) => {
-    res.sendFile(path.join(__dirname, 'rider.html'));
+    res.sendFile(path.join(__dirname, 'public', 'rider.html'));
 });
 
-// বুকিং এপিআই
+// Admin Dashboard
+app.get('/admin', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
+// অৰ্ডাৰ বুকিং (১৫% এডমিন আৰু ৮৫% ৰাইডাৰ ভাগ)
 app.post('/api/book', (req, res) => {
-    const order = {
-        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-        ...req.body,
-        status: 'বিচাৰি থকা হৈছে (Pending)',
-        time: new Date().toLocaleTimeString()
+    const { 
+        senderName, 
+        senderPhone, 
+        pickupAddress, 
+        receiverName, 
+        receiverPhone, 
+        dropAddress, 
+        distance, 
+        paymentAmount, 
+        txnId 
+    } = req.body;
+    
+    const totalAmount = Number(paymentAmount) || 50;
+    const adminCommission = Math.round(totalAmount * 0.15); // ১৫% এডমিন মাচুল
+    const riderShare = totalAmount - adminCommission;       // ৮৫% ৰাইডাৰ ভাগ
+
+    const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+    const newOrder = {
+        id: orderId,
+        senderName,
+        senderPhone,
+        pickupAddress,
+        receiverName,
+        receiverPhone,
+        dropAddress,
+        distance,
+        totalAmount,
+        adminCommission,
+        riderShare,
+        txnId,
+        paymentStatus: 'Paid (To Admin)',
+        status: 'ৰাইডাৰ বিচৰা হৈছে (Pending Rider)',
+        riderName: null,
+        riderPhone: null,
+        time: new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata' }),
+        date: new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Kolkata' })
     };
-    orders.push(order);
-    res.json({ success: true, message: 'অৰ্ডাৰ সফলতাৰে গ্ৰহণ কৰা হ’ল!', orderId: order.id });
+
+    orders.unshift(newOrder);
+    res.json({ success: true, message: 'অৰ্ডাৰ সফলতাৰে গ্ৰহণ কৰা হ’ল!', orderId });
 });
 
-// অৰ্ডাৰ লিষ্ট এপিআই
+// অৰ্ডাৰৰ তালিকা
 app.get('/api/orders', (req, res) => {
     res.json(orders);
 });
 
-// অৰ্ডাৰ গ্ৰহণ এপিআই
-app.post('/api/accept-order', (req, res) => {
-    const { orderId, riderName, riderPhone } = req.body;
-    const order = orders.find(o => o.id === orderId);
-    if (order) {
-        order.status = `ডেলিভাৰী বয় (${riderName}) গ্ৰহণ কৰিলে`;
-        order.riderName = riderName;
-        order.riderPhone = riderPhone;
-        res.json({ success: true, message: 'অৰ্ডাৰ গ্ৰহণ কৰা হ’ল!' });
-    } else {
-        res.status(404).json({ success: false, message: 'অৰ্ডাৰ পোৱা নগ’ল!' });
+// ৰাইডাৰ পঞ্জীয়ন (KYC)
+app.post('/api/register-rider', (req, res) => {
+    const { name, phone, aadhaar, bankAccount, ifsc, address } = req.body;
+    
+    if (!name || !phone || !bankAccount || !ifsc) {
+        return res.status(400).json({ success: false, message: 'সকলো প্ৰয়োজনীয় তথ্য পূৰণ কৰক!' });
     }
+
+    const existingRider = riders.find(r => r.phone === phone);
+    if (existingRider) {
+        return res.json({ success: true, message: 'আপুনি ইতিমধ্যে পঞ্জীয়নভুক্ত!', rider: existingRider });
+    }
+
+    const newRider = {
+        id: 'RIDER-' + Math.floor(100 + Math.random() * 900),
+        name,
+        phone,
+        aadhaar,
+        bankAccount,
+        ifsc,
+        address,
+        completedOrders: 0,
+        totalEarnings: 0,
+        registeredAt: new Date().toLocaleDateString('en-US', { timeZone: 'Asia/Kolkata' })
+    };
+
+    riders.push(newRider);
+    res.json({ success: true, message: 'ৰাইডাৰ পঞ্জীয়ন সফল হ’ল!', rider: newRider });
+});
+
+// ৰাইডাৰৰ তালিকা
+app.get('/api/riders', (req, res) => {
+    res.json(riders);
+});
+
+// ৰাইডাৰে অৰ্ডাৰ গ্ৰহণ কৰা
+app.post('/api/accept-order', (req, res) => {
+    const { orderId, riderPhone } = req.body;
+    const rider = riders.find(r => r.phone === riderPhone);
+    
+    if (!rider) {
+        return res.status(400).json({ success: false, message: 'প্ৰথমে ৰাইডাৰ হিচাপে পঞ্জীয়ন কৰক!' });
+    }
+
+    const order = orders.find(o => o.id === orderId);
+    if (!order) {
+        return res.status(404).json({ success: false, message: 'অৰ্ডাৰ পোৱা নগ’ল।' });
+    }
+
+    if (order.riderName) {
+        return res.status(400).json({ success: false, message: 'এই অৰ্ডাৰটো ইতিমধ্যে আন এজন ৰাইডাৰে গ্ৰহণ কৰিছে।' });
+    }
+
+    order.status = `ডেলিভাৰী বয় (${rider.name}) গ্ৰহণ কৰিলে`;
+    order.riderName = rider.name;
+    order.riderPhone = rider.phone;
+    
+    rider.completedOrders += 1;
+    rider.totalEarnings += order.riderShare;
+
+    res.json({ success: true, message: 'অৰ্ডাৰ সফলতাৰে গ্ৰহণ কৰা হ’ল!' });
 });
 
 app.listen(PORT, () => {
