@@ -5,78 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prerak Go Partner | ৰাইডাৰ ডেশ্ববৰ্ড</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f7fafc; color: #2d3748; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 15px; background-color: #f7fafc; color: #2d3748; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         h1, h2, h3 { text-align: center; color: #1a365d; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px; }
+        .order-card { border: 1px solid #e2e8f0; border-left: 5px solid #3182ce; padding: 15px; margin-bottom: 15px; border-radius: 6px; background: #ffffff; }
+        .btn-map { background-color: #4299e1; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px; font-size: 13px; font-weight: bold; display: inline-block; margin-top: 4px; }
+        .btn-accept { background-color: #38a169; color: white; padding: 10px; border-radius: 4px; cursor: pointer; font-weight: bold; border: none; width: 100%; margin-top: 10px; }
+        .card { background: #edf2f7; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
         input, textarea, button { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 5px; box-sizing: border-box; }
-        button { background-color: #2b6cb0; color: white; border: none; font-weight: bold; cursor: pointer; }
-        .card { background: #edf2f7; border: 1px solid #e2e8f0; padding: 15px; border-radius: 6px; margin-bottom: 20px; }
-        .order-card { border: 1px solid #e2e8f0; border-left: 5px solid #3182ce; padding: 15px; margin-bottom: 15px; border-radius: 4px; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; background: #feebc8; color: #7b341e; }
-        .btn-accept { background-color: #38a169; color: white; padding: 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 8px; }
-        .btn-wa { background-color: #25d366; color: white; text-decoration: none; display: block; padding: 12px; border-radius: 5px; font-weight: bold; margin-top: 10px; text-align: center; }
-        .note { font-size: 13px; color: #c53030; background: #fff5f5; padding: 8px; border-radius: 4px; border-left: 3px solid #e53e3e; margin-bottom: 15px; }
-        .success-box { background-color: #c6f6d5; border: 1px solid #9ae6b4; padding: 15px; border-radius: 6px; margin-bottom: 20px; text-align: center; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>🛵 Prerak Go Delivery Partner</h1>
-        <p class="note">⚠️ <b>মন কৰিব:</b> গ্ৰাহকৰ পৰা কোনো নগদ ধন নল'ব। প্ৰতি সপ্তাহৰ মূৰত এডমিনৰ ফালৰ পৰা আপোনাৰ বেংক একাউন্টলৈ প্ৰাপ্য ধন (৮৫%) প্ৰেৰণ কৰা হ'ব।</p>
 
-        <!-- KYC FORM -->
         <div id="registrationSection" class="card">
-            <h3>New Partner Registration (KYC Form / ৰাইডাৰ পঞ্জীয়ন)</h3>
+            <h3>New Partner Registration</h3>
             <form id="riderRegForm">
-                <div class="form-group">
-                    <label>পূৰ্ণ নাম (Full Name):</label>
-                    <input type="text" id="rName" required placeholder="আপোনাৰ সম্পূৰ্ণ নাম">
-                </div>
-                <div class="form-group">
-                    <label>মোবাইল নম্বৰ (Phone Number):</label>
-                    <input type="tel" id="rPhone" required placeholder="আপোনাৰ মোবাইল নম্বৰ">
-                </div>
-                <div class="form-group">
-                    <label>আধাৰ নম্বৰ (Aadhaar Number):</label>
-                    <input type="text" id="rAadhaar" required placeholder="১২ টা সংখ্যাৰ আধাৰ নং">
-                </div>
-                <div class="form-group">
-                    <label>স্থায়ী ঠিকনা (Permanent Address):</label>
-                    <textarea id="rAddress" required placeholder="আপোনাৰ সম্পূৰ্ণ ঠিকনা"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>বেংক একাউন্ট নম্বৰ (Bank Account No):</label>
-                    <input type="text" id="rBank" required placeholder="সাপ্তাহিক পেমেন্টৰ বাবে একাউন্ট নং">
-                </div>
-                <div class="form-group">
-                    <label>বেংক IFSC কোড (IFSC Code):</label>
-                    <input type="text" id="rIfsc" required placeholder="বেংক শাখাৰ IFSC ক'ড">
-                </div>
-                <button type="submit" style="background-color: #2b6cb0;">Submit Registration / পঞ্জীয়ন সম্পূৰ্ণ কৰক ✅</button>
+                <input type="text" id="rName" required placeholder="আপোনাৰ নাম" style="margin-bottom:8px;">
+                <input type="tel" id="rPhone" required placeholder="মোবাইল নম্বৰ" style="margin-bottom:8px;">
+                <input type="text" id="rAadhaar" required placeholder="আধাৰ নম্বৰ" style="margin-bottom:8px;">
+                <textarea id="rAddress" required placeholder="ঠিকনা" style="margin-bottom:8px;"></textarea>
+                <input type="text" id="rBank" required placeholder="বেংক একাউন্ট নং" style="margin-bottom:8px;">
+                <input type="text" id="rIfsc" required placeholder="IFSC ক'ড" style="margin-bottom:8px;">
+                <button type="submit" style="background-color: #2b6cb0; color:white; font-weight:bold;">পঞ্জীয়ন কৰক ✅</button>
             </form>
         </div>
 
-        <div id="registrationSuccessAlert" class="success-box" style="display: none;">
-            <h3 style="color: #22543d; margin-top:0;">🎉 Welcome to Prerak Go!</h3>
-            <p style="color: #276749;">আপোনাৰ পঞ্জীয়ন সম্পন্ন হ'ল। এডমিনক অৱগত কৰিবলৈ তলৰ বুটামত ক্লিক কৰক:</p>
-            <a id="riderWaAlertBtn" href="#" target="_blank" class="btn-wa">Send Details on WhatsApp / হোৱাটছএপত জনাওক 📲</a>
+        <div id="riderActiveSection" class="card" style="display: none; background: #e6fffa;">
+            <p><b>স্বাগতম, <span id="activeRiderName"></span>!</b> (মোবাইল: <span id="activeRiderPhone"></span>)</p>
+            <button onclick="logoutRider()" style="background:#718096; color:white; width:auto; padding:5px 10px; font-size:12px;">লগআউট</button>
         </div>
 
-        <div id="riderActiveSection" class="card" style="display: none; background: #e6fffa; border-color: #b2f5ea;">
-            <p><b>স্বাগতম (Welcome), <span id="activeRiderName"></span>!</b></p>
-            <p>মোবাইল নং: <span id="activeRiderPhone"></span> | স্থিতি: <b style="color: #234e52;">Active Partner (অনুমোদিত)</b></p>
-            <button onclick="logoutRider()" style="background:#718096; width: auto; padding: 6px 12px; font-size: 13px;">প্ৰ'ফাইল সলনি কৰক</button>
-        </div>
-
-        <h2>Available Delivery Orders / উপলব্ধ অৰ্ডাৰসমূহ</h2>
-        <button onclick="fetchOrders()" style="margin-bottom: 15px; padding: 8px 12px; cursor: pointer; background: #4a5568;">🔄 Refresh Orders / ৰিফ্ৰেছ কৰক</button>
+        <h2>Available Delivery Orders / উপলব্ধ অৰ্ডাৰ</h2>
         <div id="ordersList">অৰ্ডাৰ লোড হৈ আছে...</div>
     </div>
 
     <script>
-        const ADMIN_PHONE = "919876543210"; 
         let currentRider = JSON.parse(localStorage.getItem('prerak_rider')) || null;
 
         function updateRiderUI() {
@@ -88,50 +53,30 @@
             } else {
                 document.getElementById('registrationSection').style.display = 'block';
                 document.getElementById('riderActiveSection').style.display = 'none';
-                document.getElementById('registrationSuccessAlert').style.display = 'none';
             }
         }
 
         document.getElementById('riderRegForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const name = document.getElementById('rName').value;
-            const phone = document.getElementById('rPhone').value;
-            const aadhaar = document.getElementById('rAadhaar').value;
-            const address = document.getElementById('rAddress').value;
-            const bankAccount = document.getElementById('rBank').value;
-            const ifsc = document.getElementById('rIfsc').value;
-
-            const payload = { name, phone, aadhaar, address, bankAccount, ifsc };
-
-            try {
-                const res = await fetch('/api/register-rider', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const data = await res.json();
-                if (data.success) {
-                    currentRider = data.rider;
-                    localStorage.setItem('prerak_rider', JSON.stringify(currentRider));
-
-                    const msg = `*New Partner Registration - Prerak Go*\n\n` +
-                                `👤 *Name:* ${name}\n` +
-                                `📞 *Phone:* ${phone}\n` +
-                                `🪪 *Aadhaar:* ${aadhaar}\n` +
-                                `🏠 *Address:* ${address}\n` +
-                                `🏦 *Bank A/C:* ${bankAccount}\n` +
-                                `🏛️ *IFSC:* ${ifsc}\n\n` +
-                                `📊 *Admin Portal:* https://kokrajhar-delivery.onrender.com/admin`;
-
-                    document.getElementById('riderWaAlertBtn').href = `https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`;
-                    document.getElementById('registrationSuccessAlert').style.display = 'block';
-                    updateRiderUI();
-                    fetchOrders();
-                } else {
-                    alert(data.message);
-                }
-            } catch (err) {
-                alert('Registration failed.');
+            const payload = {
+                name: document.getElementById('rName').value,
+                phone: document.getElementById('rPhone').value,
+                aadhaar: document.getElementById('rAadhaar').value,
+                address: document.getElementById('rAddress').value,
+                bankAccount: document.getElementById('rBank').value,
+                ifsc: document.getElementById('rIfsc').value
+            };
+            const res = await fetch('/api/register-rider', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                currentRider = data.rider;
+                localStorage.setItem('prerak_rider', JSON.stringify(currentRider));
+                updateRiderUI();
+                fetchOrders();
             }
         });
 
@@ -144,8 +89,8 @@
         async function fetchOrders() {
             const listDiv = document.getElementById('ordersList');
             try {
-                const response = await fetch('/api/orders');
-                const orders = await response.json();
+                const res = await fetch('/api/orders');
+                const orders = await res.json();
 
                 if (orders.length === 0) {
                     listDiv.innerHTML = '<p>কোনো অৰ্ডাৰ উপলব্ধ নাই।</p>';
@@ -154,53 +99,44 @@
 
                 listDiv.innerHTML = '';
                 orders.forEach(order => {
+                    const pMapUrl = order.pickupCoords ? `https://www.google.com/maps/search/?api=1&query=${order.pickupCoords}` : '#';
+                    const dMapUrl = order.dropCoords ? `https://www.google.com/maps/search/?api=1&query=${order.dropCoords}` : '#';
+
                     const card = document.createElement('div');
                     card.className = 'order-card';
                     card.innerHTML = `
-                        <h3>Order ID: ${order.id} <span class="status-badge">${order.status}</span></h3>
-                        <p><strong>Sender / প্ৰেৰক:</strong> ${order.senderName} (📞 <a href="tel:${order.senderPhone}">${order.senderPhone}</a>)</p>
-                        <p><strong>Pickup / স্থান:</strong> ${order.pickupAddress}</p>
+                        <h3>Order ID: ${order.id}</h3>
+                        <p><strong>প্ৰেৰক:</strong> ${order.senderName} (📞 <a href="tel:${order.senderPhone}">${order.senderPhone}</a>)</p>
+                        <p>📍 <strong>পিক-আপ:</strong> ${order.pickupAddress} <br>
+                           <a href="${pMapUrl}" target="_blank" class="btn-map">🗺️ পিক-আপ মেপত চাওক (Google Map)</a>
+                        </p>
                         <hr style="border:0; border-top:1px dashed #cbd5e0; margin:8px 0;">
-                        <p><strong>Receiver / প্ৰাপক:</strong> ${order.receiverName} (📞 <a href="tel:${order.receiverPhone}">${order.receiverPhone}</a>)</p>
-                        <p><strong>Drop / স্থান:</strong> ${order.dropAddress}</p>
-                        <p><strong>Distance / দূৰত্ব:</strong> ${order.distance}</p>
-                        <p><strong>Partner Payout (85%):</strong> <b style="color:green; font-size:16px;">₹${order.riderShare}</b></p>
-                        <p><strong>Payment Status:</strong> <span style="color:green; font-weight:bold;">${order.paymentStatus}</span></p>
-                        <p><strong>Time / সময়:</strong> ${order.time} (${order.date})</p>
+                        <p><strong>প্ৰাপক:</strong> ${order.receiverName} (📞 <a href="tel:${order.receiverPhone}">${order.receiverPhone}</a>)</p>
+                        <p>🎯 <strong>ড্ৰপ স্থান:</strong> ${order.dropAddress} <br>
+                           <a href="${dMapUrl}" target="_blank" class="btn-map" style="background:#e53e3e;">🗺️ ড্ৰপ স্থান মেপত চাওক (Google Map)</a>
+                        </p>
+                        <p><strong>দূৰত্ব:</strong> ${order.distance} | <strong>ৰাইডাৰৰ প্ৰাপ্য (৮৫%):</strong> <b style="color:green; font-size:16px;">₹${order.riderShare}</b></p>
                         ${order.status.includes('Pending') || order.status.includes('বিচাৰি') ? 
-                            `<button class="btn-accept" onclick="acceptOrder('${order.id}')">Accept Order / অৰ্ডাৰ গ্ৰহণ কৰক 📦</button>` : 
-                            `<strong>Assigned Partner:</strong> ${order.riderName} (${order.riderPhone})`
+                            `<button class="btn-accept" onclick="acceptOrder('${order.id}')">অৰ্ডাৰ গ্ৰহণ কৰক 📦</button>` : 
+                            `<strong>গ্ৰহণকাৰী:</strong> ${order.riderName}`
                         }
                     `;
                     listDiv.appendChild(card);
                 });
-            } catch (err) {
-                listDiv.innerHTML = '<p style="color:red;">Error loading orders.</p>';
-            }
+            } catch (e) {}
         }
 
         async function acceptOrder(orderId) {
-            if (!currentRider) {
-                alert('Please fill out KYC form first!');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-            }
-
-            try {
-                const response = await fetch('/api/accept-order', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ orderId, riderPhone: currentRider.phone })
-                });
-                const data = await response.json();
-                if (data.success) {
-                    alert('Order Accepted Successfully!');
-                    fetchOrders();
-                } else {
-                    alert(data.message);
-                }
-            } catch (err) {
-                alert('Error accepting order.');
+            if (!currentRider) return alert('প্ৰথমে পঞ্জীয়ন কৰক!');
+            const res = await fetch('/api/accept-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ orderId, riderPhone: currentRider.phone })
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('অৰ্ডাৰ গ্ৰহণ কৰা হ’ল!');
+                fetchOrders();
             }
         }
 
