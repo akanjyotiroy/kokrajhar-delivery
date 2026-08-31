@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="as">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>এডমিন ডেশ্ববৰ্ড - সাপ্তাহিক পে-আউট হিচাপ</title>
+    <title>Prerak Go Admin | সাপ্তাহিক পে-আউট হিচাপ</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f7fafc; color: #2d3748; }
         .container { max-width: 1100px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
@@ -19,47 +19,47 @@
 </head>
 <body>
     <div class="container">
-        <h1>📊 এডমিন ডেশ্ববৰ্ড (Kokrajhar Delivery)</h1>
+        <h1>📊 Prerak Go - Admin Control Panel</h1>
         <p style="text-align: center; font-size: 15px; color: #4a5568;">
-            <b>কমিছন নীতি:</b> কোম্পানী মাচুল = ১৫% | ৰাইডাৰৰ প্ৰাপ্য ধন = ৮৫% (সাপ্তাহিক পে-আউট)
+            <b>Commission Model:</b> Company Fee = 15% | Partner Payout = 85% (Weekly Settlement)
         </p>
 
-        <h2>🛵 ৰাইডাৰসকলৰ সাপ্তাহিক পৰিশোধ তালিকা (Weekly Payout)</h2>
-        <button onclick="loadAdminData()" style="padding: 8px 15px; cursor: pointer; background: #2b6cb0; color: white; border: none; border-radius: 4px;">🔄 তথ্য ৰিফ্ৰেছ কৰক</button>
+        <h2>🛵 Delivery Partners Weekly Payout / সাপ্তাহিক পৰিশোধ তালিকা</h2>
+        <button onclick="loadAdminData()" style="padding: 8px 15px; cursor: pointer; background: #2b6cb0; color: white; border: none; border-radius: 4px;">🔄 Refresh Data</button>
         
         <table>
             <thead>
                 <tr>
-                    <th>ৰাইডাৰৰ নাম</th>
-                    <th>ফোন নম্বৰ</th>
-                    <th>ঠিকনা</th>
-                    <th>বেংক একাউন্ট নং</th>
-                    <th>IFSC কোড</th>
-                    <th>সম্পূৰ্ণ কৰা অৰ্ডাৰ</th>
-                    <th>পৰিশোধ কৰিবলগীয়া ধন (85%)</th>
+                    <th>Partner Name</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Bank Account</th>
+                    <th>IFSC</th>
+                    <th>Completed Orders</th>
+                    <th>Weekly Payout (85%)</th>
                 </tr>
             </thead>
             <tbody id="ridersTableBody">
-                <tr><td colspan="7">লোড হৈ আছে...</td></tr>
+                <tr><td colspan="7">Loading data...</td></tr>
             </tbody>
         </table>
 
-        <h2>📦 সকলো অৰ্ডাৰ আৰু মাচুল বিভাজন (15% Admin / 85% Rider)</h2>
+        <h2>📦 All Orders & Fee Breakdown / সকলো অৰ্ডাৰ</h2>
         <table>
             <thead>
                 <tr>
-                    <th>অৰ্ডাৰ নং</th>
-                    <th>প্ৰেৰক</th>
-                    <th>প্ৰাপক</th>
-                    <th>মুঠ মাচুল</th>
-                    <th>এডমিন লাভ (15%)</th>
-                    <th>ৰাইডাৰ ভাগ (85%)</th>
-                    <th>ৰাইডাৰ</th>
-                    <th>পেমেন্ট Ref/UTR</th>
+                    <th>Order ID</th>
+                    <th>Sender</th>
+                    <th>Receiver</th>
+                    <th>Total Fee</th>
+                    <th>Admin (15%)</th>
+                    <th>Partner (85%)</th>
+                    <th>Partner Name</th>
+                    <th>Payment Ref/UTR</th>
                 </tr>
             </thead>
             <tbody id="ordersTableBody">
-                <tr><td colspan="8">লোড হৈ আছে...</td></tr>
+                <tr><td colspan="8">Loading data...</td></tr>
             </tbody>
         </table>
     </div>
@@ -107,7 +107,7 @@
                                 <td>₹${o.totalAmount}</td>
                                 <td><span class="commission">₹${o.adminCommission}</span></td>
                                 <td><span class="payout">₹${o.riderShare}</span></td>
-                                <td>${o.riderName ? o.riderName + ' (' + o.riderPhone + ')' : 'গ্ৰহণ হোৱা নাই'}</td>
+                                <td>${o.riderName ? o.riderName + ' (' + o.riderPhone + ')' : 'Assigning'}</td>
                                 <td>${o.txnId || 'N/A'}</td>
                             </tr>
                         `;
