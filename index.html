@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kokrajhar Delivery Service | কোকৰাঝাৰ ডেলিভাৰী সেৱা</title>
+    <title>Prerak Go | প্ৰেৰক গ' - ডেলিভাৰী সেৱা</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f4f7f6; color: #333; }
         .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
         h1, h2, h3 { text-align: center; color: #1a365d; margin-top: 5px; }
-        .sub-title { text-align: center; color: #4a5568; font-size: 14px; margin-top: -10px; margin-bottom: 20px; }
+        .sub-title { text-align: center; color: #4a5568; font-size: 14px; margin-top: -8px; margin-bottom: 20px; font-weight: 500; }
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
         .en-text { color: #4a5568; font-size: 12px; font-weight: normal; }
@@ -28,8 +28,8 @@
 </head>
 <body>
     <div class="container">
-        <h1>📦 Kokrajhar Delivery Service</h1>
-        <div class="sub-title">কোকৰাঝাৰ পাৰ্চেল আৰু ডেলিভাৰী সেৱা</div>
+        <h1>🚀 Prerak Go</h1>
+        <div class="sub-title">আপোনাৰ প্ৰয়োজন, আমাৰ প্ৰেৰণ | Your Need, Our Delivery</div>
 
         <!-- STEP 1: BOOKING FORM -->
         <div id="stepBooking">
@@ -125,8 +125,8 @@
     </div>
 
     <script>
-        const ADMIN_PHONE = "918723991430"; // আপোনাৰ 10-ডিজিট মোবাইল নং (91 সহ)
-        const UPI_ID = "8723991430@ybl"; // আপোনাৰ UPI ID
+        const ADMIN_PHONE = "918723991430"; 
+        const UPI_ID = "8723991430@nyes"; 
 
         const rateChart = { 1: 50, 2: 55, 3: 55, 4: 56, 5: 90, 6: 90, 7: 90, 8: 100, 9: 100, 10: 100 };
 
@@ -143,7 +143,7 @@
 
         function proceedToPayment() {
             const charge = getCharge();
-            const upiUrl = `upi://pay?pa=${UPI_ID}&pn=KokrajharDelivery&am=${charge}&cu=INR&tn=DeliveryBooking`;
+            const upiUrl = `upi://pay?pa=${UPI_ID}&pn=PrerakGo&am=${charge}&cu=INR&tn=PrerakGoBooking`;
             const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUrl)}`;
 
             document.getElementById('qrContainer').innerHTML = `<img src="${qrUrl}" alt="Scan QR" style="border: 2px solid #ccc; border-radius: 6px;">`;
@@ -199,7 +199,7 @@
                 if (data.success) {
                     const orderId = data.orderId;
                     
-                    const msg = `*New Paid Order | নতুন ডেলিভাৰী অৰ্ডাৰ*\n\n` +
+                    const msg = `*New Order Alert - Prerak Go | প্ৰেৰক গ'*\n\n` +
                                 `📦 *Order ID:* ${orderId}\n` +
                                 `💰 *Amount Paid:* ₹${charge} (UTR: ${txnId})\n` +
                                 `👤 *Sender / প্ৰেৰক:* ${senderName} (${senderPhone})\n` +
@@ -262,14 +262,14 @@
                     if (order.riderName && order.riderPhone) {
                         riderDetailsHtml = `
                             <div class="rider-assigned-box">
-                                <p style="margin: 0 0 5px 0;"><strong>🛵 Assigned Delivery Boy / ডেলিভাৰী বয়:</strong></p>
-                                <p style="margin: 0;"><b>নাম (Name):</b> ${order.riderName}</p>
-                                <p style="margin: 4px 0;"><b>ফোন নম্বৰ (Phone):</b> ${order.riderPhone}</p>
-                                <a href="tel:${order.riderPhone}" class="btn-call">📞 Call Delivery Boy (ফোন কৰক)</a>
+                                <p style="margin: 0 0 5px 0;"><strong>🛵 Assigned Delivery Partner / ডেলিভাৰী বয়:</strong></p>
+                                <p style="margin: 0;"><b>Name / নাম:</b> ${order.riderName}</p>
+                                <p style="margin: 4px 0;"><b>Phone / ফোন:</b> ${order.riderPhone}</p>
+                                <a href="tel:${order.riderPhone}" class="btn-call">📞 Call Partner (ফোন কৰক)</a>
                             </div>
                         `;
                     } else {
-                        riderDetailsHtml = `<p style="color:#c05621; margin-top:8px;"><strong>Delivery Boy / ৰাইডাৰ:</strong> Assigning soon / সোনকালে ৰাইডাৰ আৱণ্টন কৰা হ'ব</p>`;
+                        riderDetailsHtml = `<p style="color:#c05621; margin-top:8px;"><strong>Delivery Partner / ৰাইডাৰ:</strong> Assigning soon / সোনকালে ৰাইডাৰ আৱণ্টন কৰা হ'ব</p>`;
                     }
 
                     resultDiv.innerHTML = `
